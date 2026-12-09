@@ -3,7 +3,7 @@ export const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
 });
 
-await pool.query(`CREATE TABLE IF NOT EXISTS books (
+await pool.query(`CREATE TABLE IF NOT EXISTS fighters (
 id SERIAL PRIMARY KEY,
 name TEXT NOT NULL,
 fighting_style TEXT NOT NULL,
