@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ed">
+    <title>Fighter details | Tekken Character Gallery</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Tekken Character Gallery</a>
+      <a class="header-link" href="/">Back to my roster</a>
+    </header>
+
+    <main class="page-shell detail-shell">
+      <a class="back-link" href="/">&larr; All fighters</a>
+      <section class="detail-panel">
+        <p class="eyebrow">FIGHTER DETAILS</p>
+        <h1 id="detail-heading">Loading fighter...</h1>
+        <p id="detail-message" class="notice" role="status" aria-live="polite"></p>
+        <form id="edit-fighter-form" class="fighter-form detail-form" hidden>
+          <label>
+            Name
+            <input name="title" type="text" maxlength="200" required>
+          </label>
+          <label>
+            Country
+            <input name="author" type="text" maxlength="200" required>
+          </label>
+          <label>
+            Fighting style
+            <input name="type" type="text" maxlength="100" required>
+          </label>
+          <label>
+            Description
+            <textarea name="description" rows="4" maxlength="500" required></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Save changes</button>
+            <button id="delete-fighter" class="button button-danger" type="button" hidden>Delete fighter</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">We await your return, warrior.</footer>
+  </body>
+</html>
