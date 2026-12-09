@@ -1,0 +1,21 @@
+import pg from 'pg';
+export const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+
+await pool.query(`CREATE TABLE IF NOT EXISTS books (
+id SERIAL PRIMARY KEY,
+name TEXT NOT NULL,
+fighting_style TEXT NOT NULL,
+country TEXT NOT NULL,
+description VARCHAR(500) NOT NULL,
+image_url TEXT
+)`);
+
+await pool.query(`CREATE TABLE IF NOT EXISTS users (
+id SERIAL PRIMARY KEY,
+username TEXT NOT NULL UNIQUE,
+password_hash TEXT NOT NULL
+)`);
+
+export default pool;
