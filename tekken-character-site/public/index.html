@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ed">
+    <title>Tekken Character Gallery | Roster</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Tekken Character Gallery</a>
+      <span class="header-note">Roster</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">Welcome to the King of Iron Fist Tournament</p>
+        <h1>Character Roster</h1>
+        <p class="intro-copy">Witness the fighters of Tekken and give thoughts on your favorites.</p>
+      </section>
+
+      <section class="content-grid">
+        <section class="fighter-panel" aria-labelledby="fighter-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE Combatants</p>
+              <h2 id="fighter-heading">All characters</h2>
+            </div>
+            <span id="fighter-count" class="count-badge">Loading...</span>
+          </div>
+          <p id="gallery-message" class="notice" role="status" aria-live="polite"></p>
+          <div id="fighter-list" class="fighter-grid"></div>
+        </section>
+
+        <aside class="form-panel">
+          <section id="auth-panel" aria-labelledby="auth-heading">
+            <p class="eyebrow">Your Favorite Fighters</p>
+            <h2 id="auth-heading">Sign in or create an account</h2>
+            <form id="login-form" class="fighter-form auth-form">
+              <h3>Log in</h3>
+              <label>
+                Username
+                <input name="username" type="text" minlength="3" maxlength="30" autocomplete="username" required>
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" minlength="8" autocomplete="current-password" required>
+              </label>
+              <button class="button button-primary" type="submit">Log in</button>
+            </form>
+            <form id="signup-form" class="fighter-form auth-form">
+              <h3>Sign up</h3>
+              <label>
+                Username
+                <input name="username" type="text" minlength="3" maxlength="30" autocomplete="username" required>
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+              </label>
+              <button class="button button-primary" type="submit">Create account</button>
+            </form>
+            <p id="auth-message" class="notice" role="status" aria-live="polite"></p>
+          </section>
+
+          <section id="signed-in-panel" hidden>
+            <p class="eyebrow">Your Favorite Fighters</p>
+            <p id="account-message"></p>
+            <button id="logout-button" class="button button-danger" type="button">Log out</button>
+          </section>
+
+          <section id="create-fighter-section" hidden>
+            <p class="eyebrow">Add a Fighter</p>
+            <h2>Add a fighter</h2>
+            <form id="create-fighter-form" class="fighter-form">
+              <label>
+                Name
+                <input name="title" type="text" maxlength="200" required>
+              </label>
+              <label>
+                Country
+                <input name="author" type="text" maxlength="200" required>
+              </label>
+              <label>
+                Fighting style
+                <input name="type" type="text" maxlength="100" placeholder="Fiction, memoir..." required>
+              </label>
+              <label>
+                Description
+                <textarea name="description" rows="4" maxlength="500" required></textarea>
+              </label>
+              <button class="button button-primary" type="submit">Add to my roster</button>
+              <p id="form-message" class="notice" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">We await your return, warrior.</footer>
+  </body>
+</html>
