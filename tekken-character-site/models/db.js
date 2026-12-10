@@ -21,7 +21,6 @@ password_hash TEXT NOT NULL
 await pool.query(`CREATE TABLE IF NOT EXISTS reviews (
 id SERIAL PRIMARY KEY,
 user_id INT NOT NULL REFERENCES users(id),
-fighter_id INT NOT NULL REFERENCES fighters(id),
 comment TEXT
 )`);
 
