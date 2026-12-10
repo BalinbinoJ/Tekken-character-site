@@ -13,10 +13,6 @@ async function requestJson(url, options) {
   return result;
 }
 
-function getReadStatus(book) {
-  return book.read ? 'Already read' : 'Want to read';
-}
-
 function makeFighterCard(fighter) {
   const card = document.createElement('article');
   card.className = 'fighter-card';
@@ -49,6 +45,69 @@ function makeFighterCard(fighter) {
 
   card.append(detailsLink, footer);
   return card;
+}
+
+async function makeReview() {
+  const form = document.querySelector('#create-fighter-form');
+  if (!form) return;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const message = document.querySelector('#form-message');
+    const fields = new FormData(form);
+    const review = {
+      fighter_id: fields.get('fighter_id').trim()
+    };
+
+    try {
+      await requestJson('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(review)
+      });
+      form.reset();
+      message.classList.remove('notice-error');
+      message.textContent = 'Review added.';
+    } catch (error) {
+      message.textContent = `Could not add the review: ${error.message}`;
+      message.classList.add('notice-error');
+    }
+  });
+}
+
+async function loadReviews() {
+  //const list = document.querySelector('#review-list');
+  const list = document.querySelector('#fighter-list');
+  if (!list) return;
+
+  try {
+    const reviews = await requestJson('/api/reviews');
+    list.replaceChildren();
+    reviews.forEach((review) => {
+      const reviewItem = document.createElement('p');
+      reviewItem.textContent = `Fighter ID: ${review.fighter_id}`;
+      list.append(reviewItem);
+    });
+  } catch (error) {
+    console.error(`Could not load reviews: ${error.message}`);
+  }
+}
+
+async function deleteReview(id) {
+  if (!window.confirm(`Delete this review?`)) {
+    return;
+  }
+
+  const message = document.querySelector('#review-form-message');
+  try {
+    await requestJson(`/api/reviews/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    await loadReviews();
+    message.classList.remove('notice-error');
+    message.textContent = 'Review deleted.';
+  } catch (error) {
+    message.textContent = `Could not delete the review: ${error.message}`;
+    message.classList.add('notice-error');
+  }
 }
 
 async function loadFighters() {
@@ -290,6 +349,7 @@ async function startApp() {
   setupCreateForm();
   await loadFighters();
   await setupFighterDetails();
+  await loadReviews();
 }
 
 startApp();

@@ -13,6 +13,7 @@ async function getAllFighters() {
   return result.rows;
 }
 
+
 async function getFighterById(id) {
   const result = await pool.query('SELECT * FROM fighters WHERE id = $1', [id]);
   return result.rows[0];
@@ -49,4 +50,4 @@ async function deleteFighter(id) {
   return result.rows[0];
 }
 
-export { createFighter, getAllFighters, getFighterById, getFightersByFightingStyle, getFightersByCountry, getFightersByFightingStyleAndCountry, updateFighter, deleteFighter };
+export { createFighter, getAllFighters, getFighterById, getFightersByFightingStyle, getFightersByCountry, getFightersByFightingStyleAndCountry, updateFighter, deleteFighter};

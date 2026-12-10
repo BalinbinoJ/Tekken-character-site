@@ -87,7 +87,7 @@ async function getFightersByFightingStyleAndCountryController(req, res, next) {
   }
 }
 
-    res.status(200).json(books);
+    res.status(200).json(fighter);
 
 async function updateFighterController(req, res, next) {
   try {
