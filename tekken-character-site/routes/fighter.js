@@ -1,4 +1,4 @@
-import { BrowserRouter as Router } from 'react-router-dom';
+import { Router} from 'express';
 import {
   createFighterController,
   getAllFightersController,
@@ -11,16 +11,14 @@ import {
 } from '../controllers/fighter.js';
 import requireAuth from '../middleware/requireAuth.js';
 
-const router = (
-  <Routes>
-    <Route path="/" element={<getAllFightersController />} />
-    <Route path="/:id" element={<getFighterByIdController />} />
-    <Route path="/fighting-style/:fightingStyle" element={<getFightersByFightingStyleController />} />
-    <Route path="/country/:country" element={<getFightersByCountryController />} />
-    <Route path="/country/:country/fighting-style/:fightingStyle" element={<getFightersByFightingStyleAndCountryController />} />
-    <Route path="/:id" element={<updateFighterController />} />
-    <Route path="/:id" element={<deleteFighterController />} />
-  </Routes>
-);
+const router = Router();
+
+router.get('/', getAllFightersController);
+router.get('/:id', getFighterByIdController);
+router.get('/fighting-style/:fightingStyle', getFightersByFightingStyleController);
+router.get('/country/:country', getFightersByCountryController);
+router.get('/country/:country/fighting-style/:fightingStyle', getFightersByFightingStyleAndCountryController);
+router.put('/:id', requireAuth, updateFighterController);
+router.delete('/:id', requireAuth, deleteFighterController);
 
 export default router;

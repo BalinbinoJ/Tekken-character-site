@@ -1,15 +1,12 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Router } from 'express';
 import { createReview,
     getAllReviews
  } from '../controllers/reviewController.js'
  import { requireAuth } from '../middleware/auth.js'
 
-const router = (
-  <Routes>
-    <Route path="/" element={<getAllReviews />} />
-    <Route path="/" element={<requireAuth />} />
-    <Route path="/" element={<createReview />} />
-  </Routes>
-);
+const router = Router();
+
+router.get('/', getAllReviews);
+router.post('/', requireAuth, createReview);
 
 export default router
