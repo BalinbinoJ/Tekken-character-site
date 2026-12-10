@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import {
   getCurrentUserController,
   loginController,
@@ -6,11 +6,13 @@ import {
   signupController
 } from '../controllers/auth.js';
 
-const router = Router();
-
-router.post('/signup', signupController);
-router.post('/login', loginController);
-router.post('/logout', logoutController);
-router.get('/me', getCurrentUserController);
+const router = (
+  <Routes>
+    <Route path="/signup" element={<signupController />} />
+    <Route path="/login" element={<loginController />} />
+    <Route path="/logout" element={<logoutController />} />
+    <Route path="/me" element={<getCurrentUserController />} />
+  </Routes>
+);
 
 export default router;
